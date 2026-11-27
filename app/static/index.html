@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172923"><title>Adrobot · Кампании</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="top"><div class="brand"><span class="mark" aria-hidden="true">↗</span>Adrobot</div>
+    <span class="area">Управление кампаниями</span><span class="mode" id="mode">Подключение…</span></div></header>
+  <main>
+    <div class="title"><h1>Кампании</h1><button class="primary" id="new">＋ Создать кампанию</button></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div class="workspace">
+      <aside><div class="boxhead"><h2>Список кампаний</h2><span class="count" id="count">0</span></div>
+        <label class="sr" for="search">Поиск кампании</label><input type="search" id="search" placeholder="Название или ID">
+        <nav id="campaigns" aria-label="Кампании"></nav></aside>
+      <section class="editor" aria-label="Редактор кампании">
+        <div class="editorhead"><div><div class="micro" id="cid"></div><h2 id="cname">Редактор кампании</h2></div>
+          <button id="fetch" class="secondary" disabled>↻ Обновить из трекера</button></div>
+        <div id="flows" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="create"><form id="create-form"><div class="dialoghead"><h2>Новая кампания</h2><button type="button" data-close aria-label="Закрыть">×</button></div>
+    <label>Название<input name="name" required maxlength="180" placeholder="Например, Atlas / Австралия"></label>
+    <div class="pair"><label>Страна (геокод)<input name="geo" list="countries" placeholder="AU" autocomplete="off" maxlength="2" required pattern="[A-Za-z]{2}"></label>
+    <label>ID оффера<input name="offer_id" type="number" min="1" placeholder="101" step="1" required></label></div><datalist id="countries"></datalist>
+    <label>Домен<select name="domain_id" required></select></label>
+    <div class="pair"><label>Группа<select name="group_id" required></select></label>
+    <label>Источник<select name="traffic_source_id" required></select></label></div>
+    <p class="hint">Посетители из выбранной страны перейдут в Google, остальные — на оффер.</p>
+    <p class="error" id="create-error" role="alert"></p><div class="actions"><button class="secondary" type="button" data-close>Отмена</button><button class="primary">Создать</button></div>
+  </form></dialog>
+  <dialog id="picker"><form id="pick-form"><div class="dialoghead"><h2>Добавить оффер</h2><button type="button" data-close aria-label="Закрыть">×</button></div>
+    <label>Поиск в трекере<input id="offer-search" placeholder="Введите ID или название" autocomplete="off"></label>
+    <label>Оффер<select size="5" id="results" required></select></label>
+    <p id="pick-error" class="error" role="alert"></p><div class="actions"><button class="secondary" type="button" data-close>Отмена</button><button class="primary">Добавить в черновик</button></div>
+  </form></dialog>
+  <dialog id="weight"><form id="weight-form"><div class="dialoghead"><h2>Закрепить долю</h2><button type="button" data-close aria-label="Закрыть">×</button></div>
+    <label>Доля оффера, %<input id="weight-input" type="number" min="0" max="100" step="1" required></label>
+    <p class="hint">Остаток распределится между офферами со свободными долями.</p>
+    <p id="weight-error" class="error" role="alert"></p><div class="actions"><button class="secondary" type="button" data-close>Отмена</button><button class="primary">Применить</button></div>
+  </form></dialog>
+</body></html>
